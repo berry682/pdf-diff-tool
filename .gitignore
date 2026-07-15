@@ -1,0 +1,36 @@
+# --- Python bytecode / caches ---
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Virtual environments ---
+.venv/
+venv/
+env/
+
+# --- Build / packaging artifacts ---
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# --- Pipeline runtime output (chunk stores, scoring/diff results, reports,
+#     web-app run dirs, embedding + verdict caches — all default under output/) ---
+output/
+# Stress-suite dumps (regenerated on every run; STRESS_REPORT.md is the record)
+tests/stress/artifacts/
+# Embedding cache (in case a custom ScoringConfig points it outside output/)
+embeddings_cache/
+
+# --- Assistant / personal working files (not product content) ---
+.claude/settings.local.json
+memory/
+
+# --- OS / editor junk ---
+.DS_Store
+*.swp
+.idea/
+.vscode/

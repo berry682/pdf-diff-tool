@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pdf-diff-tool"
+version = "0.1.0"
+description = "Compare two versions of a technical PDF and produce a structured, human-reviewable diff — fully local/offline."
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "PyMuPDF",
+    "numpy",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest",
+]
+# The default Stage 2 embedder (stage2_scoring.embed.ApiEmbedder) talks to an
+# OpenAI-compatible /embeddings endpoint — remote (OpenAI) or local (llama.cpp,
+# Ollama, LM Studio, vLLM, text-embeddings-inference) — using only the stdlib
+# (urllib), so it needs no extra dependency.
+#
+# The "local" extra adds the in-process backend (SentenceTransformerEmbedder),
+# which runs a sentence-transformers model in this process with no server.
+local = [
+    "sentence-transformers",
+]
+
+[project.scripts]
+pdf-diff-ingest = "stage1_ingestion.pipeline:main"
+pdf-diff-score = "stage2_scoring.pipeline:main"
+pdf-diff-adjudicate = "stage3_adjudication.pipeline:main"
+pdf-diff-report = "stage4_review.report:main"
+pdf-diff-server = "stage4_review.server:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = [
+    "stage1_ingestion*",
+    "stage2_scoring*",
+    "stage3_adjudication*",
+    "stage4_review*",
+]
+exclude = ["*.tests*"]
+
+[tool.pytest.ini_options]
+markers = [
+    "slow: long-running stress/performance test (deselect with '-m \"not slow\"')",
+]
